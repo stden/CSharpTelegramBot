@@ -25,20 +25,34 @@
    - 📚 В меню слева выберите "APIs & Services" > "Library"
    - 🔍 Найдите "Google Sheets API"
    - ▶️ Нажмите "Enable"
-4. 🔐 Создайте OAuth 2.0 Client ID:
+4. 🔐 Создайте Service Account:
    - 🛠️ В меню слева выберите "APIs & Services" > "Credentials"
-   - ➕ Нажмите "Create Credentials" > "OAuth client ID"
-   - 📋 Выберите тип приложения "Desktop app"
-   - 💾 Скопируйте Client ID и Client Secret
-   - 📝 Вставьте их в `appsettings.json`:
+   - ➕ Нажмите "Create Credentials" > "Service Account"
+   - 📋 Заполните имя и описание
+   - 🔑 Нажмите "Create and Continue"
+   - 👥 В разделе "Role" выберите "Editor"
+   - ▶️ Нажмите "Continue" и "Done"
+5. 📝 Создайте ключ для Service Account:
+   - 👤 Нажмите на созданный Service Account
+   - 🔑 Перейдите на вкладку "Keys"
+   - ➕ Нажмите "Add Key" > "Create new key"
+   - 📄 Выберите формат JSON
+   - 💾 Скачайте файл с ключом
+6. 📝 Скопируйте содержимое скачанного JSON файла в секцию "Credentials" в `appsettings.json`:
 ```json
 {
   "GoogleSheets": {
-    "ClientId": "ВАШ_CLIENT_ID",
-    "ClientSecret": "ВАШ_CLIENT_SECRET"
+    "Credentials": {
+      // Содержимое скачанного JSON файла
+    }
   }
 }
 ```
+7. 🔓 Предоставьте доступ к таблице:
+   - 📊 Откройте вашу Google таблицу
+   - 👥 Нажмите кнопку "Share"
+   - ➕ Добавьте email сервисного аккаунта (найдете его в скачанном JSON в поле client_email)
+   - 📝 Выберите роль "Editor"
 
 ## 📝 Создание таблицы с вопросами
 

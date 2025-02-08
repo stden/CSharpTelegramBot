@@ -4,13 +4,14 @@ using System.Collections.Generic;
 using main;
 
 public class QuizServiceTests {
-  private readonly QuizService _quizService = new (TEST_API_KEY, TEST_SPREADSHEET_ID, [
-      new Question(
-        "What is OOP?",
-        ["A) Programming", "B) Object Oriented Programming", "C) Online Programming"],
-        "B"
-      )
-    ]);
+  private readonly QuizService _quizService = new (TEST_API_KEY, TEST_SPREADSHEET_ID, 
+      new List<Question> { 
+        new Question(
+          "What is OOP?",
+          new[] { "A) Programming", "B) Object Oriented Programming", "C) Online Programming" },
+          "B"
+        )
+      });
   private const string TEST_API_KEY = "test_api_key";
   private const string TEST_SPREADSHEET_ID = "test_spreadsheet_id";
 
