@@ -1,18 +1,13 @@
-using System;
-using System.Threading;
-using System.Threading.Tasks;
+using main;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using System.Text.Json;
 using Telegram.Bot;
 using Telegram.Bot.Types;
 using Telegram.Bot.Polling;
-using Telegram.Bot.Types.Enums;
 using Telegram.Bot.Types.ReplyMarkups;
-using System.Linq;
-using System.Collections.Generic;
 
-class Program {
+internal class Program {
   private static string WrapButtonText(string text) {
     // Wrap text at approximately 30 characters, at word boundaries
     const int maxLineLength = 30;
@@ -69,7 +64,7 @@ class Program {
     using CancellationTokenSource cts = new ();
 
     ReceiverOptions receiverOptions = new () {
-      AllowedUpdates = Array.Empty<UpdateType>()
+      AllowedUpdates = []
     };
 
     botClient.StartReceiving(
@@ -79,14 +74,14 @@ class Program {
       cancellationToken: cts.Token
     );
 
-    var me = await botClient.GetMeAsync();
+    var me = await botClient.GetMeAsync(cancellationToken: cts.Token);
     Console.WriteLine($"Бот @{me.Username} запущен и готов к работе");
     Console.ReadLine();
 
-    cts.Cancel();
+    await cts.CancelAsync();
   }
 
-  static async Task HandleUpdateAsync(ITelegramBotClient botClient, Update update, CancellationToken cancellationToken) {
+  private static async Task HandleUpdateAsync(ITelegramBotClient botClient, Update update, CancellationToken cancellationToken) {
     long chatId;
 
     if (update.CallbackQuery?.Message?.Chat != null && update.CallbackQuery.Data != null) {
