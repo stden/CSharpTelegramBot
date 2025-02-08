@@ -8,7 +8,7 @@ public class QuizServiceTests {
       new List<Question> { 
         new Question(
           "What is OOP?",
-          new List<string> { "A) Programming", "B) Object Oriented Programming", "C) Online Programming" },
+          new[] { "A) Programming", "B) Object Oriented Programming", "C) Online Programming" },
           "B"
         )
       });

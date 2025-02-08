@@ -4,6 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using System.Text.Json;
 using Telegram.Bot;
 using Telegram.Bot.Types;
+using Telegram.Bot.Types.Enums;
 using Telegram.Bot.Polling;
 using Telegram.Bot.Types.ReplyMarkups;
 
@@ -64,7 +65,7 @@ internal class Program {
     using CancellationTokenSource cts = new ();
 
     ReceiverOptions receiverOptions = new () {
-      AllowedUpdates = Array.Empty<UpdateType>()
+      AllowedUpdates = Array.Empty<Telegram.Bot.Types.Enums.UpdateType>()
     };
 
     botClient.StartReceiving(
