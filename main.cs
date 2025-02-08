@@ -64,7 +64,7 @@ internal class Program {
     using CancellationTokenSource cts = new ();
 
     ReceiverOptions receiverOptions = new () {
-      AllowedUpdates = []
+      AllowedUpdates = Array.Empty<UpdateType>()
     };
 
     botClient.StartReceiving(
@@ -78,7 +78,7 @@ internal class Program {
     Console.WriteLine($"Бот @{me.Username} запущен и готов к работе");
     Console.ReadLine();
 
-    await cts.CancelAsync();
+    cts.Cancel();
   }
 
   private static async Task HandleUpdateAsync(ITelegramBotClient botClient, Update update, CancellationToken cancellationToken) {
