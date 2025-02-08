@@ -55,7 +55,8 @@ class Program {
                 Environment.GetEnvironmentVariable("TELEGRAM_BOT_TOKEN") ??
                 throw new InvalidOperationException("Bot token not found");
 
-    var credentials = configuration.GetSection("GoogleSheets:Credentials").Get<JsonElement>().ToString() ??
+    var credentialsSection = configuration.GetSection("GoogleSheets:Credentials");
+    var credentials = System.Text.Json.JsonSerializer.Serialize(credentialsSection.Get<object>()) ??
                       throw new InvalidOperationException("Google credentials not found");
     var spreadsheetId = configuration.GetSection("GoogleSheets:SpreadsheetId").Value ??
                         throw new InvalidOperationException("Spreadsheet ID not found");
