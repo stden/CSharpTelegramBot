@@ -55,15 +55,13 @@ class Program {
                 Environment.GetEnvironmentVariable("TELEGRAM_BOT_TOKEN") ??
                 throw new InvalidOperationException("Bot token not found");
 
-    var credentials = configuration.GetSection("GoogleSheets:Credentials").Get<Dictionary<string, object>>();
-    var credentialsJson = System.Text.Json.JsonSerializer.Serialize(credentials, new JsonSerializerOptions { 
-        PropertyNamingPolicy = JsonNamingPolicy.CamelCase 
-    }) ?? throw new InvalidOperationException("Google credentials not found");
+    var credentialsJson = configuration.GetSection("GoogleSheets:Credentials").Get<JsonElement>().ToString() ??
+                      throw new InvalidOperationException("Google credentials not found");
     var spreadsheetId = configuration.GetSection("GoogleSheets:SpreadsheetId").Value ??
                         throw new InvalidOperationException("Spreadsheet ID not found");
     var progressSpreadsheetId = configuration.GetSection("GoogleSheets:ProgressSpreadsheetId").Value ??
                                 throw new InvalidOperationException("Progress Spreadsheet ID not found");
-    quizService = new QuizService(credentials, spreadsheetId, progressSpreadsheetId);
+    quizService = new QuizService(credentialsJson, spreadsheetId, progressSpreadsheetId);
 
     var botClient = new TelegramBotClient(token);
 
