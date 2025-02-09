@@ -1,10 +1,9 @@
 
 hidden = ["bin", "obj"]
-modules = ["dotnet-7.0"]
+modules = ["dotnet-8.0"]
 run = "dotnet run"
 
 DOTNET_SKIP_FIRST_TIME_EXPERIENCE = "1"
-
 
 [env]
 DOTNET_NOLOGO = "1"

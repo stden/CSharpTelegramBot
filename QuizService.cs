@@ -1,52 +1,50 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
+namespace main;
 
 public class QuizService {
   private readonly GoogleSheetsService _googleSheetsService;
-  private readonly List<Question> questions = new ();
-  private readonly Dictionary<long, UserProgress> userProgress = new ();
+  private readonly List<Question> _questions;
+  private readonly Dictionary<long, UserProgress> _userProgress = new ();
   private string? _currentUserName;
 
   public QuizService(string credentials, string spreadsheetId, string progressSpreadsheetId) {
     _googleSheetsService = new GoogleSheetsService(credentials, spreadsheetId, progressSpreadsheetId);
-    questions = _googleSheetsService.GetQuestions() ?? new List<Question>();
+    _questions = _googleSheetsService.GetQuestions();
   }
 
   // Конструктор для тестирования
   public QuizService(string apiKey, string spreadsheetId, List<Question> testQuestions) {
-    questions = testQuestions;
-    userProgress = new Dictionary<long, UserProgress>();
+    _questions = testQuestions;
+    _userProgress = new Dictionary<long, UserProgress>();
     _googleSheetsService = new GoogleSheetsService(apiKey, spreadsheetId);
   }
 
   public Question GetNextQuestion(long userId) {
-    if (!userProgress.ContainsKey(userId)) {
-      userProgress[userId] = new UserProgress();
+    if (!_userProgress.ContainsKey(userId)) {
+      _userProgress[userId] = new UserProgress();
     }
 
-    var progress = userProgress[userId];
-    if (progress.CurrentQuestionIndex < 0 || progress.CurrentQuestionIndex >= questions.Count) {
+    var progress = _userProgress[userId];
+    if (progress.CurrentQuestionIndex < 0 || progress.CurrentQuestionIndex >= _questions.Count) {
       progress.CurrentQuestionIndex = 0;
-      return questions[0];
+      return _questions[0];
     }
 
-    return questions[progress.CurrentQuestionIndex];
+    return _questions[progress.CurrentQuestionIndex];
   }
 
   public void SetUserName(long userId, string name) {
-    if (!userProgress.ContainsKey(userId)) {
-      userProgress[userId] = new UserProgress();
+    if (!_userProgress.ContainsKey(userId)) {
+      _userProgress[userId] = new UserProgress();
     }
     _currentUserName = name;
   }
 
   public (bool isCorrect, string feedback, bool isFinished) CheckAnswer(long userId, string answer) {
-    if (!userProgress.ContainsKey(userId)) {
-      userProgress[userId] = new UserProgress();
+    if (!_userProgress.ContainsKey(userId)) {
+      _userProgress[userId] = new UserProgress();
     }
-    var progress = userProgress[userId];
-    var currentQuestion = questions[progress.CurrentQuestionIndex];
+    var progress = _userProgress[userId];
+    var currentQuestion = _questions[progress.CurrentQuestionIndex];
 
     bool isCorrect = currentQuestion.CorrectAnswer.Equals(answer, StringComparison.OrdinalIgnoreCase);
     if (isCorrect)
@@ -55,7 +53,7 @@ public class QuizService {
       progress.IncorrectAnswers++;
 
     progress.CurrentQuestionIndex++;
-    bool isFinished = progress.CurrentQuestionIndex >= questions.Count;
+    bool isFinished = progress.CurrentQuestionIndex >= _questions.Count;
 
     var correctAnswerText = currentQuestion.Options.First(o => o.StartsWith($"{currentQuestion.CorrectAnswer})")).Substring(3);
     string feedback = isCorrect ? "✅ Правильно! 🎯" : $"❌ Неправильно. Правильный ответ: {currentQuestion.CorrectAnswer} - {correctAnswerText}";
