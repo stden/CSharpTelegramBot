@@ -53,7 +53,7 @@ internal class Program {
 
     var credentials = configuration.GetSection("GoogleSheets:Credentials");
     var credentialsJson = System.Text.Json.JsonSerializer.Serialize(credentials.Get<Dictionary<string, string>>()) ??
-        throw new InvalidOperationException("Google credentials not found");
+                          throw new InvalidOperationException("Google credentials not found");
     var spreadsheetId = configuration.GetSection("GoogleSheets:SpreadsheetId").Value ??
                         throw new InvalidOperationException("Spreadsheet ID not found");
     var progressSpreadsheetId = configuration.GetSection("GoogleSheets:ProgressSpreadsheetId").Value ??
@@ -65,7 +65,7 @@ internal class Program {
     using CancellationTokenSource cts = new ();
 
     ReceiverOptions receiverOptions = new () {
-      AllowedUpdates = Array.Empty<Telegram.Bot.Types.Enums.UpdateType>()
+      AllowedUpdates = Array.Empty < Telegram.Bot.Types.Enums.UpdateType > ()
     };
 
     botClient.StartReceiving(
