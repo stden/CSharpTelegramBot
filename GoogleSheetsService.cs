@@ -12,6 +12,22 @@ public class GoogleSheetsService {
     private readonly string _progressSpreadsheetId;
     private readonly string _range = "A2:E"; // Начинаем со второй строки, пропуская заголовки
 
+    public GoogleSheetsService(string credentials, string spreadsheetId, string progressSpreadsheetId) {
+        var credential = Google.Apis.Auth.OAuth2.GoogleCredential
+                         .FromJson(credentials)
+                         .CreateScoped(SheetsService.Scope.Spreadsheets);
+
+        _sheetsService = new SheetsService(new BaseClientService.Initializer {
+            HttpClientInitializer = credential,
+            ApplicationName = "Quiz Bot"
+        });
+        _spreadsheetId = spreadsheetId;
+        _progressSpreadsheetId = progressSpreadsheetId;
+    }
+
+    public GoogleSheetsService(string credentials, string spreadsheetId) 
+        : this(credentials, spreadsheetId, spreadsheetId) { }
+
 
     public GoogleSheetsService(IConfiguration configuration) {
         _spreadsheetId = configuration.GetSection("GoogleSheets:SpreadsheetId").Value ??

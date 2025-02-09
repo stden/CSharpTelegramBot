@@ -8,11 +8,14 @@ public class QuizServiceTests
 
     public QuizServiceTests()
     {
-        var configuration = new ConfigurationBuilder()
-            .AddJsonFile("appsettings.json") // Assumes appsettings.json exists with necessary configuration
-            .Build();
-        var googleSheetsService = new GoogleSheetsService(configuration);
-        _quizService = new QuizService(googleSheetsService);
+        var testQuestions = new List<Question> {
+            new Question(
+                "What is OOP?",
+                new[] { "A) Wrong answer", "B) Correct answer", "C) Wrong answer", "D) Wrong answer" },
+                "B"
+            )
+        };
+        _quizService = new QuizService("test_credentials", "test_spreadsheet_id", testQuestions);
     }
 
     [Fact]
