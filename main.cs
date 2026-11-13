@@ -51,9 +51,7 @@ internal class Program {
                 Environment.GetEnvironmentVariable("TELEGRAM_BOT_TOKEN") ??
                 throw new InvalidOperationException("Bot token not found");
 
-    var credentials = Environment.GetEnvironmentVariable("GOOGLE_CREDENTIALS") ??
-                      throw new InvalidOperationException("Google credentials not found");
-    var credentialsJson = System.Text.Json.JsonSerializer.Serialize(credentials.Get<Dictionary<string, string>>()) ??
+    var credentialsJson = Environment.GetEnvironmentVariable("GOOGLE_CREDENTIALS") ??
                           throw new InvalidOperationException("Google credentials not found");
     var spreadsheetId = configuration.GetSection("GoogleSheets:SpreadsheetId").Value ??
                         throw new InvalidOperationException("Spreadsheet ID not found");

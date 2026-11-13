@@ -1,7 +1,7 @@
 namespace main;
 
 public class QuizService {
-  private readonly GoogleSheetsService _googleSheetsService;
+  private readonly GoogleSheetsService? _googleSheetsService;
   private readonly List<Question> _questions;
   private readonly Dictionary<long, UserProgress> _userProgress = new ();
   private string? _currentUserName;
@@ -11,11 +11,10 @@ public class QuizService {
     _questions = _googleSheetsService.GetQuestions();
   }
 
-  // Конструктор для тестирования
+  // Конструктор для тестирования: Google Sheets не создаётся, прогресс не сохраняется
   public QuizService(string apiKey, string spreadsheetId, List<Question> testQuestions) {
     _questions = testQuestions;
     _userProgress = new Dictionary<long, UserProgress>();
-    _googleSheetsService = new GoogleSheetsService(apiKey, spreadsheetId);
   }
 
   public Question GetNextQuestion(long userId) {
@@ -60,7 +59,7 @@ public class QuizService {
 
     if (isFinished) {
       feedback += $"\n\n🎊 Тест завершен! 🎊\n📈 Правильных ответов: {progress.CorrectAnswers}\n📉 Неправильных ответов: {progress.IncorrectAnswers}";
-      _googleSheetsService.SaveUserProgress(userId, _currentUserName ?? "Unknown", progress.CorrectAnswers, progress.IncorrectAnswers);
+      _googleSheetsService?.SaveUserProgress(userId, _currentUserName ?? "Unknown", progress.CorrectAnswers, progress.IncorrectAnswers);
     }
 
     return (isCorrect, feedback, isFinished);
