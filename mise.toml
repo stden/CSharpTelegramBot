@@ -1,0 +1,11 @@
+[tools]
+dotnet = "8.0"
+
+[tasks.check]
+run = "git diff --check"
+
+[tasks.build]
+run = "dotnet build main.csproj"
+
+[tasks.test]
+run = "dotnet test main.csproj"
