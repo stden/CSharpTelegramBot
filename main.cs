@@ -47,12 +47,9 @@ internal class Program {
     .AddJsonFile("appsettings.json")
     .Build();
 
-    var token = configuration.GetSection("BotConfiguration:Token").Value ??
-                Environment.GetEnvironmentVariable("TELEGRAM_BOT_TOKEN") ??
-                throw new InvalidOperationException("Bot token not found");
-
-    var credentialsJson = Environment.GetEnvironmentVariable("GOOGLE_CREDENTIALS") ??
-                          throw new InvalidOperationException("Google credentials not found");
+    var localSecrets = LocalSecrets.ReadFile(".env");
+    var token = LocalSecrets.Require("TELEGRAM_BOT_TOKEN", localSecrets, Environment.GetEnvironmentVariable);
+    var credentialsJson = LocalSecrets.Require("GOOGLE_CREDENTIALS", localSecrets, Environment.GetEnvironmentVariable);
     var spreadsheetId = configuration.GetSection("GoogleSheets:SpreadsheetId").Value ??
                         throw new InvalidOperationException("Spreadsheet ID not found");
     var progressSpreadsheetId = configuration.GetSection("GoogleSheets:ProgressSpreadsheetId").Value ??
