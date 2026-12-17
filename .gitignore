@@ -37,3 +37,9 @@ msbuild.wrn
 .vs/
 
 attached_assets
+
+# Local credentials
+.env
+.env.*
+!.env.example
+GOOGLE_CREDENTIALS.json

@@ -1,5 +1,4 @@
 using System;
-using Microsoft.Extensions.Configuration;
 using Google.Apis.Sheets.v4;
 using Google.Apis.Sheets.v4.Data;
 using Google.Apis.Services;
@@ -27,22 +26,6 @@ public class GoogleSheetsService {
     public GoogleSheetsService(string credentials, string spreadsheetId) 
         : this(credentials, spreadsheetId, spreadsheetId) { }
 
-
-    public GoogleSheetsService(IConfiguration configuration) {
-        _spreadsheetId = configuration.GetSection("GoogleSheets:SpreadsheetId").Value ??
-            throw new InvalidOperationException("SpreadsheetId not found in configuration");
-        _progressSpreadsheetId = configuration.GetSection("GoogleSheets:ProgressSpreadsheetId").Value ??
-            throw new InvalidOperationException("ProgressSpreadsheetId not found in configuration");
-
-        var credential = Google.Apis.Auth.OAuth2.GoogleCredential
-                         .FromJson(configuration.GetSection("GoogleSheets:Credentials").Value)
-                         .CreateScoped(SheetsService.Scope.Spreadsheets);
-
-        _sheetsService = new SheetsService(new BaseClientService.Initializer {
-            HttpClientInitializer = credential,
-            ApplicationName = "Quiz Bot"
-        });
-    }
 
     public void SaveUserProgress(long userId, string name, int correctAnswers, int incorrectAnswers) {
         var range = "A:D";
